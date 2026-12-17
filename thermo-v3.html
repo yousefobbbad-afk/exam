@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thermodynamique 1 — Contrôle Final 2022–2023 | FSSM SMPC S1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Light Theme: Warm Paper & Royal Indigo */
+      --bg: #f6f8fb;
+      --bg-gradient: radial-gradient(circle at top right, rgba(79, 70, 229, 0.06), transparent 40%),
+                     radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.05), transparent 40%);
+      --surface: #ffffff;
+      --surface-alt: #f0f4f9;
+      --surface-hover: #e8eef6;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-bg: rgba(79, 70, 229, 0.08);
+      --accent-border: rgba(79, 70, 229, 0.28);
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.09);
+      --green-border: rgba(5, 150, 105, 0.35);
+      --red: #e11d48;
+      --red-bg: rgba(225, 29, 72, 0.08);
+      --red-border: rgba(225, 29, 72, 0.35);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.09);
+      --amber-border: rgba(217, 119, 6, 0.35);
+      --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-scale: 15.5px;
+      --sidebar-w: 288px;
+    }
+
+    html[data-theme="dark"] {
+      /* Dark Theme: Midnight Obsidian & Electric Indigo */
+      --bg: #080c14;
+      --bg-gradient: radial-gradient(circle at top right, rgba(99, 102, 241, 0.12), transparent 45%),
+                     radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.08), transparent 45%);
+      --surface: #0f1623;
+      --surface-alt: #161f30;
+      --surface-hover: #1d283d;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --accent: #818cf8;
+      --accent-hover: #a5b4fc;
+      --accent-bg: rgba(129, 140, 248, 0.12);
+      --accent-border: rgba(129, 140, 248, 0.35);
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.12);
+      --green-border: rgba(52, 211, 153, 0.38);
+      --red: #fb7185;
+      --red-bg: rgba(251, 113, 133, 0.12);
+      --red-border: rgba(251, 113, 133, 0.38);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.38);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: var(--font-scale);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading Progress Rail */
+    .progress-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: transparent;
+      z-index: 100;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      transition: width 0.3s ease;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Left Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 1.6rem 1.35rem;
+      border-right: 1px solid var(--border);
+      background: rgba(15, 22, 35, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    html[data-theme="light"] .sidebar {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .brand-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Stat Panel */
+    .stat-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .stat-bar {
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 0.6rem;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .stat-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controls */
+    .control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.56rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0f1a;
+      font-weight: 700;
+    }
+
+    html[data-theme="light"] .btn-primary {
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-active {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-exam-live {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .icon-svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Question Map */
+    .map-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .map-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .q-map {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.35rem;
+    }
+
+    .map-btn {
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .map-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .map-btn.is-active {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .map-btn.is-selected {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .map-btn.is-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .map-btn.is-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .map-btn.is-starred::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    /* Section Nav */
+    .sec-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .sec-link:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    /* Mobile Header */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .mobile-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .mobile-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    /* Main Workspace */
+    .main-content {
+      padding: 2.5rem 3.25rem 4.5rem;
+      max-width: 860px;
+      width: 100%;
+    }
+
+    .page-header {
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .page-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-top: 0.35rem;
+      line-height: 1.2;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 99px;
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Result Banner */
+    .result-banner {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.85rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-banner.visible {
+      display: block;
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .result-score {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-desc {
+      margin-top: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Reference Card */
+    .ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 2.25rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ref-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0.95rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .ref-trigger:hover {
+      background: var(--surface-alt);
+    }
+
+    .ref-trigger span.badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .ref-body {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem 1.35rem;
+      padding: 1rem 1.25rem 1.2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .ref-body.hidden {
+      display: none;
+    }
+
+    .ref-col h4 {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .ref-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    /* Sections */
+    .exam-section {
+      margin-bottom: 3rem;
+    }
+
+    .section-head {
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 0.2rem;
+    }
+
+    .section-enonce {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.15rem;
+      scroll-margin-top: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .q-card.is-active-card {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .q-card.filtered-out {
+      display: none;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .q-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .q-index {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      padding: 0.1rem 0.5rem;
+      border-radius: 6px;
+      margin-right: 0.5rem;
+      vertical-align: 1px;
+    }
+
+    .star-btn {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn:hover {
+      background: var(--surface-alt);
+      color: var(--amber);
+    }
+
+    .star-btn.starred {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    /* Options */
+    .options {
+      margin-top: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .opt-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.48;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--accent-border);
+    }
+
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.opt-selected-exam {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+
+    .opt-btn.opt-selected-exam .opt-key {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0f1a;
+    }
+
+    html[data-theme="light"] .opt-btn.opt-selected-exam .opt-key {
+      color: #ffffff;
+    }
+
+    .opt-btn.opt-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      font-weight: 600;
+    }
+
+    .opt-btn.opt-correct .opt-key {
+      background: var(--green);
+      border-color: var(--green);
+      color: #022c22;
+    }
+
+    html[data-theme="light"] .opt-btn.opt-correct .opt-key {
+      color: #ffffff;
+    }
+
+    .opt-btn.opt-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .opt-btn.opt-wrong .opt-key {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .opt-btn.opt-dimmed {
+      opacity: 0.48;
+    }
+
+    /* Footer Actions */
+    .q-footer {
+      margin-top: 0.95rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 1.15rem;
+    }
+
+    .action-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0;
+      transition: color 0.15s ease;
+    }
+
+    .action-link:hover:not(:disabled) {
+      color: var(--accent);
+    }
+
+    .action-link:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .q-badge {
+      margin-left: auto;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 99px;
+    }
+
+    .q-badge.ok {
+      color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .q-badge.ko {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .q-badge.info {
+      color: var(--accent);
+      background: var(--accent-bg);
+    }
+
+    /* Callouts */
+    .callout {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .callout.hidden {
+      display: none;
+    }
+
+    .callout-hint {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+    }
+
+    .callout-exp {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+    }
+
+    .callout-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .formula-block {
+      margin-top: 0.5rem;
+      padding: 0.55rem 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text);
+      overflow-x: auto;
+    }
+
+    /* Stacked Fractions */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      font-size: 0.88em;
+      line-height: 1.1;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.24em 1.5px;
+    }
+    .frac > span:last-child {
+      padding: 1.5px 0.24em 0;
+    }
+
+    /* Summary Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.45rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      text-align: left;
+      padding: 0.65rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .summary-table th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kbd-bar {
+      margin-top: 1.35rem;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.1rem;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.12rem 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        height: 100vh;
+        width: 100%;
+        max-width: 320px;
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .main-content {
+        padding: 1.5rem 1rem 3.5rem;
+      }
+      .ref-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .sidebar, .mobile-bar, .progress-rail, .q-footer, .star-btn, .kbd-bar {
+        display: none !important;
+      }
+      .app-shell {
+        display: block;
+      }
+      .main-content {
+        max-width: 100%;
+        padding: 0;
+      }
+      .q-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-rail"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <div class="mobile-bar">
+    <div class="mobile-title">Thermodynamique 1 • S1</div>
+    <div class="mobile-actions">
+      <button type="button" class="btn" id="mobile-theme-btn" aria-label="Changer le thème">Thème</button>
+      <button type="button" class="btn" id="mobile-menu-btn">Menu</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-eyebrow">FSSM • SMPC S1</div>
+        <div class="brand-title">Thermodynamique 1</div>
+        <div class="brand-sub">Contrôle Final — Automne 2022</div>
+      </div>
+
+      <div class="stat-panel">
+        <div class="stat-row">
+          <span class="stat-label" id="stat-mode-label">Progression</span>
+          <span class="stat-value" id="stat-main-value">0 / 22</span>
+        </div>
+        <div class="stat-bar">
+          <div class="stat-bar-fill" id="stat-bar-fill"></div>
+        </div>
+        <div class="stat-meta">
+          <span id="stat-score-text">Score : 0 / 0</span>
+          <span id="stat-review-text">À revoir : 0</span>
+        </div>
+      </div>
+
+      <div class="control-stack">
+        <button type="button" class="btn btn-primary" id="exam-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3"/></svg>
+          <span id="exam-btn-text">Examen blanc (1h30)</span>
+        </button>
+
+        <button type="button" class="btn" id="filter-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>À revoir uniquement</span>
+        </button>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="reveal-all-btn">Tout afficher</button>
+          <button type="button" class="btn" id="reset-btn">Réinitialiser</button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="theme-btn">Mode clair</button>
+          <div class="btn-row" style="gap: 0.3rem;">
+            <button type="button" class="btn" id="font-dec-btn" title="Réduire la police">A−</button>
+            <button type="button" class="btn" id="font-inc-btn" title="Agrandir la police">A+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-section">
+        <div class="map-title">
+          <span>Questions</span>
+          <span>1–22</span>
+        </div>
+        <nav class="q-map" id="q-map" aria-label="Navigation par question"></nav>
+      </div>
+
+      <nav class="sec-nav" aria-label="Sections de l'examen">
+        <a href="#sec-cours" class="sec-link">1. Questions de cours (2,5 pts)</a>
+        <a href="#sec-exo1" class="sec-link">2. Compression isotherme (8,5 pts)</a>
+        <a href="#sec-exo2" class="sec-link">3. Cycle de Joule inversé (9 pts)</a>
+        <a href="#sec-summary" class="sec-link">4. Bilan par partie</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div class="page-eyebrow">Université Cadi Ayyad • Faculté des Sciences Semlalia Marrakech</div>
+        <h1 class="page-title">Contrôle Final — Thermodynamique 1</h1>
+        <div class="meta-pills">
+          <span class="pill">Durée : 1h30</span>
+          <span class="pill">Barème : +100% juste · −50% fausse · 0 vide</span>
+          <span class="pill">R = 8,314 J·mol<sup>−1</sup>·K<sup>−1</sup></span>
+        </div>
+      </header>
+
+      <section class="result-banner" id="result-banner" aria-live="polite">
+        <div class="result-top">
+          <div class="result-score" id="result-score">Note : 0,00 / 20</div>
+          <button type="button" class="btn" id="retry-wrong-btn">Réessayer les erreurs</button>
+        </div>
+        <div class="result-desc" id="result-desc"></div>
+      </section>
+
+      <section class="ref-card">
+        <button type="button" class="ref-trigger" id="ref-toggle">
+          <span>Données physiques &amp; formulaire de référence</span>
+          <span class="badge" id="ref-badge">Masquer</span>
+        </button>
+        <div class="ref-body" id="ref-body">
+          <div class="ref-col">
+            <h4>Constantes &amp; Unités SI</h4>
+            <ul>
+              <li><strong>R = 8,314</strong> J·mol<sup>−1</sup>·K<sup>−1</sup></li>
+              <li><strong>T (K)</strong> = θ (°C) + 273</li>
+              <li><strong>1 bar</strong> = 10<sup>5</sup> Pa</li>
+              <li><strong>1 kJ</strong> = 10<sup>3</sup> J</li>
+            </ul>
+          </div>
+          <div class="ref-col">
+            <h4>Premier principe &amp; GP</h4>
+            <ul>
+              <li><strong>dU</strong> = δW + δQ</li>
+              <li><strong>C<sub>P</sub> − C<sub>V</sub></strong> = nR</li>
+              <li><strong>γ</strong> = C<sub>P</sub> / C<sub>V</sub></li>
+              <li><strong>W<sub>iso</sub></strong> = −nRT ln(V<sub>f</sub> / V<sub>i</sub>)</li>
+            </ul>
+          </div>
+          <div class="ref-col">
+            <h4>Laplace &amp; Pompe à chaleur</h4>
+            <ul>
+              <li><strong>PV<sup>γ</sup></strong> = cte ; <strong>P<sup>1−γ</sup>T<sup>γ</sup></strong> = cte</li>
+              <li><strong>e</strong> = −Q<sub>chaude</sub> / W</li>
+              <li><strong>e<sub>C</sub></strong> = T<sub>1</sub> / (T<sub>1</sub> − T<sub>0</sub>)</li>
+              <li><strong>Théorème :</strong> e ≤ e<sub>C</sub></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div id="exam-container"></div>
+
+      <section class="summary-card" id="sec-summary">
+        <h3>Bilan de progression par partie</h3>
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Partie</th>
+              <th>Barème</th>
+              <th>Justes</th>
+              <th>Fausses</th>
+              <th>Révélées</th>
+            </tr>
+          </thead>
+          <tbody id="summary-tbody"></tbody>
+        </table>
+      </section>
+
+      <div class="kbd-bar">
+        <span>Raccourcis :</span>
+        <span><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> Répondre</span>
+        <span><kbd>I</kbd> Indice</span>
+        <span><kbd>Entrée</kbd> Correction</span>
+        <span><kbd>S</kbd> Étoile</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> Naviguer</span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const examSections = [
+      {
+        id: "cours",
+        tag: "Partie 1 • 2,5 points",
+        title: "Questions de cours",
+        points: 2.5,
+        enonce: "Questions fondamentales sur les grandeurs thermodynamiques, les unités du Système International et les relations de base.",
+        questions: [
+          {
+            num: 1,
+            prompt: "Donner les unités de la température T et de la chaleur Q dans le système international des unités.",
+            options: [
+              { key: "A", text: "T en Kelvin (K) et Q en Watt (W)" },
+              { key: "B", text: "T en degré Celsius (°C) et Q en Joule (J)" },
+              { key: "C", text: "T en Joule (J) et Q en Kelvin (K)" },
+              { key: "D", text: "T en Kelvin (K) et Q en Joule (J)" }
+            ],
+            correct: "D",
+            hint: "Le Watt (W) est l'unité d'une puissance, tandis que le degré Celsius (°C) est une échelle usuelle et non l'unité de base SI.",
+            explanation: "Dans le Système International (SI), la température absolue <strong>T</strong> s'exprime en <strong>Kelvin (K)</strong> et la chaleur <strong>Q</strong> (transfert d'énergie) s'exprime en <strong>Joule (J)</strong>."
+          },
+          {
+            num: 2,
+            prompt: "Quelle est la relation entre la température absolue T et la température en degré Celsius (°C) ?",
+            options: [
+              { key: "A", text: "T = θ × 273" },
+              { key: "B", text: "θ = T + 273" },
+              { key: "C", text: "θ = 273 − T" },
+              { key: "D", text: "T = θ + 273" }
+            ],
+            correct: "D",
+            hint: "À 0 °C (fusion de la glace), la température absolue vaut environ 273 K.",
+            explanation: "La température absolue T (en K) est décalée de +273,15 (arrondi à +273) par rapport à l'échelle Celsius θ : <strong>T = θ + 273</strong>."
+          },
+          {
+            num: 3,
+            prompt: "Pour une transformation élémentaire, l'expression du premier principe de la thermodynamique s'écrit :",
+            options: [
+              { key: "A", text: "δU = δW − δQ" },
+              { key: "B", text: "dU = δW + δQ" },
+              { key: "C", text: "δQ = dU + δW" },
+              { key: "D", text: "δW = dU + δQ" }
+            ],
+            correct: "B",
+            hint: "U est une fonction d'état (dU), tandis que W et Q dépendent du chemin suivi (δW et δQ). En convention standard, tout ce que reçoit le système est positif.",
+            explanation: "En convention thermodynamique standard, la variation élémentaire de la fonction d'état U vaut : <strong>dU = δW + δQ</strong>."
+          },
+          {
+            num: 4,
+            prompt: "Donner la relation de Mayer pour le cas d'un gaz parfait.",
+            options: [
+              { key: "A", text: "C<sub>P</sub> − C<sub>V</sub> = nT" },
+              { key: "B", text: "C<sub>P</sub> − C<sub>V</sub> = PV" },
+              { key: "C", text: "C<sub>P</sub> − C<sub>V</sub> = PT" },
+              { key: "D", text: "C<sub>P</sub> − C<sub>V</sub> = nR" }
+            ],
+            correct: "D",
+            hint: "La différence entre les capacités thermiques à pression constante et à volume constant d'un gaz parfait est proportionnelle à n.",
+            explanation: "Pour n moles d'un gaz parfait, H = U + PV = U + nRT. En dérivant par rapport à T, on obtient la relation de Mayer : <strong>C<sub>P</sub> − C<sub>V</sub> = nR</strong>."
+          },
+          {
+            num: 5,
+            prompt: "Que signifie une grandeur extensive et donner un exemple.",
+            options: [
+              { key: "A", text: "C'est une grandeur qui ne dépend pas de la quantité de matière. Exemple : la pression" },
+              { key: "B", text: "C'est une grandeur qui dépend de la quantité de matière. Exemple : le volume" },
+              { key: "C", text: "C'est une grandeur qui dépend de la quantité de matière. Exemple : la température" },
+              { key: "D", text: "C'est une grandeur qui ne dépend pas de la quantité de matière. Exemple : la masse" }
+            ],
+            correct: "B",
+            hint: "Si l'on réunit deux systèmes identiques, une grandeur extensive est doublée (elle est additive).",
+            explanation: "Une grandeur <strong>extensive</strong> est proportionnelle à la quantité de matière (ex. : volume V, masse m, énergie interne U, entropie S). P et T sont intensives."
+          }
+        ]
+      },
+      {
+        id: "exo1",
+        tag: "Partie 2 • 8,5 points",
+        title: "Exercice 1 : Compression isotherme d'un gaz parfait",
+        points: 8.5,
+        enonce: "On considère <strong>10 moles</strong> d'un gaz parfait enfermé dans un cylindre aux parois diathermanes muni d'un piston qui peut coulisser sans frottement. À l'état initial, la température est <strong>T = 300 K</strong> et la pression est <strong>P = 10<sup>5</sup> Pa</strong> (R = 8,314 SI). On déplace le piston très lentement et d'une manière isotherme de sorte à diviser par deux le volume du gaz.",
+        questions: [
+          {
+            num: 6,
+            prompt: "S'agit-il d'une transformation réversible ?",
+            options: [
+              { key: "A", text: "Oui, car la transformation est quasistatique et sans frottement." },
+              { key: "B", text: "Oui, car la transformation est sans frottement et car les parois sont diathermanes." },
+              { key: "C", text: "Oui, car la transformation est réalisée par un gaz parfait." },
+              { key: "D", text: "Oui, car la transformation est rapide et sans frottement." }
+            ],
+            correct: "A",
+            hint: "La réversibilité mécanique exige une évolution infiniment lente (quasistatique) et l'absence de phénomènes dissipatifs.",
+            explanation: "Le déplacement est effectué <strong>très lentement</strong> (quasistatique) et <strong>sans frottement</strong>, avec équilibre thermique permanent grâce aux parois diathermanes : la transformation est donc <strong>réversible</strong>."
+          },
+          {
+            num: 7,
+            prompt: "Que vaut le volume V occupé par le gaz à l'état initial ?",
+            options: [
+              { key: "A", text: "V ≈ 0,249 L" },
+              { key: "B", text: "V ≈ 0,249 cm<sup>3</sup>" },
+              { key: "C", text: "V ≈ 0,249 dm<sup>3</sup>" },
+              { key: "D", text: "V ≈ 0,249 m<sup>3</sup>" }
+            ],
+            correct: "D",
+            hint: "Appliquez PV = nRT en unités SI (P en Pa, T en K → V en m³).",
+            explanation: "Avec n = 10 mol, R = 8,314 SI, T = 300 K et P = 10<sup>5</sup> Pa :<div class='formula-block'>V = nRT / P = (10 × 8,314 × 300) / 10<sup>5</sup> = 24 942 / 10<sup>5</sup> ≈ <strong>0,249 m<sup>3</sup></strong></div>"
+          },
+          {
+            num: 8,
+            prompt: "Que vaut la pression à la fin de la transformation ?",
+            options: [
+              { key: "A", text: "On ne peut pas la déterminer" },
+              { key: "B", text: "P = 2 × 10<sup>5</sup> Pa" },
+              { key: "C", text: "P = <span class='frac'><span>1</span><span>2</span></span> × 10<sup>5</sup> Pa" },
+              { key: "D", text: "P = 10<sup>5</sup> Pa" }
+            ],
+            correct: "B",
+            hint: "Loi de Boyle-Mariotte à température constante : P<sub>i</sub>V<sub>i</sub> = P<sub>f</sub>V<sub>f</sub> avec V<sub>f</sub> = V<sub>i</sub> / 2.",
+            explanation: "À température constante, PV = cte ⇒ P<sub>f</sub>V<sub>f</sub> = P<sub>i</sub>V<sub>i</sub>. Comme V<sub>f</sub> = V<sub>i</sub>/2, on a <strong>P<sub>f</sub> = 2 P<sub>i</sub> = 2 × 10<sup>5</sup> Pa</strong>."
+          },
+          {
+            num: 9,
+            prompt: "Quelle est la variation de l'énergie interne du gaz pendant cette transformation ?",
+            options: [
+              { key: "A", text: "ΔU > 0" },
+              { key: "B", text: "On ne peut rien dire" },
+              { key: "C", text: "ΔU < 0" },
+              { key: "D", text: "ΔU = 0" }
+            ],
+            correct: "D",
+            hint: "Première loi de Joule : l'énergie interne d'un gaz parfait ne dépend que de T.",
+            explanation: "Pour un gaz parfait, dU = C<sub>V</sub> dT. Comme la transformation est <strong>isotherme</strong> (ΔT = 0), on a <strong>ΔU = 0</strong>."
+          },
+          {
+            num: 10,
+            prompt: "Calculer le travail échangé par le gaz pendant la transformation considérée.",
+            options: [
+              { key: "A", text: "W ≈ 17,3 J" },
+              { key: "B", text: "W ≈ −17,3 kJ" },
+              { key: "C", text: "W ≈ 17,3 kJ" },
+              { key: "D", text: "W ≈ −17,3 J" }
+            ],
+            correct: "C",
+            hint: "Compression isotherme réversible (V<sub>f</sub> = V<sub>i</sub>/2) : le gaz reçoit du travail, donc W > 0.",
+            explanation: "En intégrant δW = −(nRT / V) dV entre V<sub>i</sub> et V<sub>i</sub>/2 :<div class='formula-block'>W = −nRT ln(V<sub>f</sub> / V<sub>i</sub>) = nRT ln(2) = 10 × 8,314 × 300 × 0,6931 ≈ <strong>17,3 kJ</strong></div>"
+          },
+          {
+            num: 11,
+            prompt: "Que peut-on dire de la chaleur échangée par le gaz pendant la transformation ?",
+            options: [
+              { key: "A", text: "Q = 0" },
+              { key: "B", text: "Q < 0" },
+              { key: "C", text: "Q > 0" },
+              { key: "D", text: "On ne peut rien dire" }
+            ],
+            correct: "B",
+            hint: "Premier principe : ΔU = W + Q = 0 avec W > 0.",
+            explanation: "ΔU = W + Q = 0 ⇒ <strong>Q = −W ≈ −17,3 kJ &lt; 0</strong>. Le gaz cède de la chaleur au milieu extérieur pour rester à T constante."
+          },
+          {
+            num: 12,
+            prompt: "Déterminer la variation d'entropie du gaz.",
+            options: [
+              { key: "A", text: "ΔS = −nR ln 2" },
+              { key: "B", text: "ΔS = nR ln 2" },
+              { key: "C", text: "On ne peut pas la calculer" },
+              { key: "D", text: "ΔS = 0" }
+            ],
+            correct: "A",
+            hint: "Pour une transformation isotherme réversible, ΔS = Q<sub>rév</sub> / T.",
+            explanation: "Transformation isotherme et réversible :<div class='formula-block'>ΔS = Q<sub>rév</sub> / T = (−nRT ln 2) / T = <strong>−nR ln 2</strong></div>"
+          },
+          {
+            num: 13,
+            prompt: "Que peut-on déduire à partir du signe de ΔS ?",
+            options: [
+              { key: "A", text: "On ne peut rien déduire, car on ne peut pas calculer ΔS" },
+              { key: "B", text: "On ne peut rien déduire, car ΔS peut être positive ou négative" },
+              { key: "C", text: "La transformation est irréversible car ΔS > 0" },
+              { key: "D", text: "La transformation est réversible car ΔS = 0" }
+            ],
+            correct: "B",
+            hint: "Le critère d'irréversibilité porte sur S<sub>créée</sub> ≥ 0, et non sur ΔS du système seul.",
+            explanation: "Un système non isolé vérifie ΔS = S<sub>éch</sub> + S<sub>créée</sub>. Ici ΔS<sub>gaz</sub> &lt; 0 car Q &lt; 0 : <strong>on ne peut rien déduire sur l'irréversibilité à partir du seul signe de ΔS<sub>gaz</sub></strong>."
+          }
+        ]
+      },
+      {
+        id: "exo2",
+        tag: "Partie 3 • 9 points",
+        title: "Exercice 2 : Pompe à chaleur — Cycle de Joule inversé",
+        points: 9.0,
+        enonce: "L'air (gaz parfait) pris en <strong>A</strong> (T<sub>0</sub>, P<sub>0</sub>) est comprimé suivant une adiabatique réversible jusqu'en <strong>B</strong> (P<sub>1</sub>), refroidi à pression constante jusqu'à T<sub>1</sub> en <strong>C</strong>, détendu adiabatiquement de façon réversible jusqu'en <strong>D</strong> (P<sub>0</sub>), puis réchauffé à pression constante jusqu'en A. On note : <strong>a = P<sub>1</sub> / P<sub>0</sub></strong>, <strong>β = 1 − 1/γ</strong> et <strong>T<sub>1</sub> > T<sub>0</sub></strong>.",
+        questions: [
+          {
+            num: 14,
+            prompt: "Rappeler les conditions nécessaires pour assurer la validité des lois de Laplace.",
+            options: [
+              { key: "A", text: "Il faut avoir un gaz parfait qui subit un réchauffement en contact avec une source de chaleur." },
+              { key: "B", text: "Il faut avoir un gaz parfait qui subit une transformation réversible et adiabatique." },
+              { key: "C", text: "Il faut avoir un gaz parfait qui subit une transformation réversible et isotherme." },
+              { key: "D", text: "Il faut avoir un gaz parfait qui subit un réchauffement isobare." }
+            ],
+            correct: "B",
+            hint: "Combinez l'équation d'état des gaz parfaits avec δQ = 0 le long d'un chemin quasistatique.",
+            explanation: "Les lois de Laplace s'appliquent à un <strong>gaz parfait</strong> (γ constant) subissant une transformation <strong>adiabatique et réversible</strong>."
+          },
+          {
+            num: 15,
+            prompt: "Donner la loi de Laplace relative à la pression et la température.",
+            options: [
+              { key: "A", text: "P T<sup>1−γ</sup> = cte" },
+              { key: "B", text: "P<sup>γ</sup> T = cte" },
+              { key: "C", text: "P<sup>1−γ</sup> T<sup>γ</sup> = cte" },
+              { key: "D", text: "P T<sup>γ</sup> = cte" }
+            ],
+            correct: "C",
+            hint: "Partez de PV<sup>γ</sup> = cte et remplacez V par nRT / P.",
+            explanation: "En substituant V = nRT / P dans PV<sup>γ</sup> = cte, on obtient <strong>P<sup>1−γ</sup> T<sup>γ</sup> = cte</strong>."
+          },
+          {
+            num: 16,
+            prompt: "Trouver l'expression de la température T<sub>B</sub>.",
+            options: [
+              { key: "A", text: "T<sub>B</sub> = T<sub>0</sub> (<span class='frac'><span>1</span><span>a</span></span>)<sup>γ</sup>" },
+              { key: "B", text: "T<sub>B</sub> = T<sub>0</sub> (<span class='frac'><span>1</span><span>a</span></span>)<sup>1/γ</sup>" },
+              { key: "C", text: "T<sub>B</sub> = T<sub>0</sub> · a<sup>β</sup>" },
+              { key: "D", text: "T<sub>B</sub> = T<sub>0</sub> · a<sup>1/(γβ)</sup>" }
+            ],
+            correct: "C",
+            hint: "Entre A(P<sub>0</sub>, T<sub>0</sub>) et B(P<sub>1</sub>, T<sub>B</sub>), utilisez (γ−1)/γ = 1 − 1/γ = β.",
+            explanation: "D'après P<sup>1−γ</sup>T<sup>γ</sup> = cte entre A et B :<div class='formula-block'>T<sub>B</sub> = T<sub>0</sub> (P<sub>1</sub> / P<sub>0</sub>)<sup>(γ−1)/γ</sup> = <strong>T<sub>0</sub> · a<sup>β</sup></strong></div>"
+          },
+          {
+            num: 17,
+            prompt: "Trouver l'expression de la température T<sub>D</sub>.",
+            options: [
+              { key: "A", text: "T<sub>D</sub> = T<sub>1</sub> · a<sup>−β</sup>" },
+              { key: "B", text: "T<sub>D</sub> = T<sub>1</sub> (<span class='frac'><span>1</span><span>a</span></span>)<sup>−γ</sup>" },
+              { key: "C", text: "T<sub>D</sub> = T<sub>1</sub> · a<sup>−1/(γβ)</sup>" },
+              { key: "D", text: "T<sub>D</sub> = T<sub>1</sub> (<span class='frac'><span>1</span><span>a</span></span>)<sup>−1/γ</sup>" }
+            ],
+            correct: "A",
+            hint: "Entre C(P<sub>1</sub>, T<sub>1</sub>) et D(P<sub>0</sub>, T<sub>D</sub>), le rapport des pressions est P<sub>0</sub> / P<sub>1</sub> = 1 / a.",
+            explanation: "Détente adiabatique réversible de P<sub>1</sub> vers P<sub>0</sub> :<div class='formula-block'>T<sub>D</sub> = T<sub>1</sub> (P<sub>0</sub> / P<sub>1</sub>)<sup>β</sup> = <strong>T<sub>1</sub> · a<sup>−β</sup></strong></div>"
+          },
+          {
+            num: 18,
+            prompt: "Définir l'efficacité e de la pompe à chaleur en fonction des transferts thermiques du cycle.",
+            options: [
+              { key: "A", text: "e = <span class='frac'><span>−Q<sub>DA</sub></span><span>W</span></span> = <span class='frac'><span>Q<sub>DA</sub></span><span>Q<sub>BC</sub> + Q<sub>DA</sub></span></span>" },
+              { key: "B", text: "e = <span class='frac'><span>−W</span><span>Q<sub>BC</sub></span></span> = <span class='frac'><span>Q<sub>BC</sub> + Q<sub>DA</sub></span><span>Q<sub>BC</sub></span></span>" },
+              { key: "C", text: "e = <span class='frac'><span>−W</span><span>Q<sub>DA</sub></span></span> = <span class='frac'><span>Q<sub>BC</sub> + Q<sub>DA</sub></span><span>Q<sub>DA</sub></span></span>" },
+              { key: "D", text: "e = <span class='frac'><span>−Q<sub>BC</sub></span><span>W</span></span> = <span class='frac'><span>Q<sub>BC</sub></span><span>Q<sub>BC</sub> + Q<sub>DA</sub></span></span>" }
+            ],
+            correct: "D",
+            hint: "L'effet utile est la chaleur fournie à la source chaude (−Q<sub>BC</sub> > 0) et sur un cycle W = −(Q<sub>BC</sub> + Q<sub>DA</sub>).",
+            explanation: "En utilisant ΔU<sub>cycle</sub> = W + Q<sub>BC</sub> + Q<sub>DA</sub> = 0 :<div class='formula-block'>e = <strong>−Q<sub>BC</sub> / W = Q<sub>BC</sub> / (Q<sub>BC</sub> + Q<sub>DA</sub>)</strong></div>"
+          },
+          {
+            num: 19,
+            prompt: "En déduire l'expression de e.",
+            options: [
+              { key: "A", text: "e = <span class='frac'><span>1</span><span>1 − a<sup>β</sup></span></span>" },
+              { key: "B", text: "e = <span class='frac'><span>1</span><span>1 − a<sup>−β</sup></span></span>" },
+              { key: "C", text: "e = <span class='frac'><span>1</span><span>1 − a</span></span>" },
+              { key: "D", text: "e = <span class='frac'><span>1</span><span>1 − a<sup>1/β</sup></span></span>" }
+            ],
+            correct: "B",
+            hint: "Écrivez Q<sub>BC</sub> = C<sub>P</sub>(T<sub>1</sub> − T<sub>0</sub>a<sup>β</sup>) et Q<sub>DA</sub> = C<sub>P</sub>(T<sub>0</sub> − T<sub>1</sub>a<sup>−β</sup>).",
+            explanation: "On factorise Q<sub>BC</sub> = −a<sup>β</sup> Q<sub>DA</sub> :<div class='formula-block'>e = Q<sub>BC</sub> / (Q<sub>BC</sub> + Q<sub>DA</sub>) = (−a<sup>β</sup>) / (1 − a<sup>β</sup>) = <strong>1 / (1 − a<sup>−β</sup>)</strong></div>"
+          },
+          {
+            num: 20,
+            prompt: "Définir le cycle de Carnot.",
+            options: [
+              { key: "A", text: "Cycle réversible formé par deux transformations isobares et deux transformations isothermes." },
+              { key: "B", text: "Cycle réversible formé par deux transformations adiabatiques et deux transformations isobares." },
+              { key: "C", text: "Cycle réversible formé par deux transformations isothermes et deux transformations isochores." },
+              { key: "D", text: "Cycle réversible formé par deux transformations adiabatiques et deux transformations isothermes." }
+            ],
+            correct: "D",
+            hint: "Deux transformations à température constante et deux sans échange thermique.",
+            explanation: "Le cycle de Carnot est un <strong>cycle ditherme réversible composé de deux isothermes et deux adiabatiques</strong>."
+          },
+          {
+            num: 21,
+            prompt: "Quelle est l'efficacité e<sub>C</sub> d'une pompe à chaleur de Carnot fonctionnant avec les mêmes sources T<sub>0</sub> et T<sub>1</sub> ?",
+            options: [
+              { key: "A", text: "e<sub>C</sub> = 1 − <span class='frac'><span>T<sub>0</sub></span><span>T<sub>1</sub></span></span>" },
+              { key: "B", text: "e<sub>C</sub> = <span class='frac'><span>T<sub>1</sub></span><span>T<sub>0</sub></span></span> − 1" },
+              { key: "C", text: "e<sub>C</sub> = <span class='frac'><span>T<sub>1</sub></span><span>T<sub>1</sub> − T<sub>0</sub></span></span>" },
+              { key: "D", text: "e<sub>C</sub> = <span class='frac'><span>T<sub>0</sub></span><span>T<sub>1</sub> − T<sub>0</sub></span></span>" }
+            ],
+            correct: "C",
+            hint: "Égalité de Clausius : Q<sub>0</sub> / Q<sub>1</sub> = −T<sub>0</sub> / T<sub>1</sub>.",
+            explanation: "Pour une pompe à chaleur réversible de Carnot :<div class='formula-block'>e<sub>C</sub> = Q<sub>1</sub> / (Q<sub>1</sub> + Q<sub>0</sub>) = <strong>T<sub>1</sub> / (T<sub>1</sub> − T<sub>0</sub>)</strong></div>"
+          },
+          {
+            num: 22,
+            prompt: "Comparer e et e<sub>C</sub>.",
+            options: [
+              { key: "A", text: "e<sub>C</sub> > e, on vérifie le théorème de Carnot" },
+              { key: "B", text: "e<sub>C</sub> < e, on vérifie le théorème de Carnot" },
+              { key: "C", text: "e = e<sub>C</sub>, on vérifie le théorème de Carnot" },
+              { key: "D", text: "On ne peut pas les comparer" }
+            ],
+            correct: "A",
+            hint: "Aucune machine ditherme ne dépasse l'efficacité de Carnot entre deux mêmes sources.",
+            explanation: "Conformément au théorème de Carnot, l'efficacité du cycle de Joule inversé est inférieure à celle de Carnot : <strong>e<sub>C</sub> > e</strong>."
+          }
+        ]
+      }
+    ];
+
+    const allQuestions = examSections.flatMap(s => s.questions);
+    const state = {};
+    allQuestions.forEach(q => {
+      state[q.num] = { selected: null, revealed: false, hintOpen: false, starred: false };
+    });
+
+    let activeQ = 1;
+    let filterReviewOnly = false;
+    let examMode = false;
+    let examSubmitted = false;
+    let timerSeconds = 90 * 60;
+    let timerInterval = null;
+    let fontScale = 15.5;
+
+    const starSvg = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+    const starFilledSvg = '<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+    function renderAll() {
+      document.getElementById("q-map").innerHTML = allQuestions.map(q =>
+        `<a href="#q-${q.num}" id="map-${q.num}" class="map-btn" data-jump="${q.num}">${q.num}</a>`
+      ).join("");
+
+      document.getElementById("exam-container").innerHTML = examSections.map(sec => `
+        <section class="exam-section" id="sec-${sec.id}">
+          <div class="section-head">
+            <div class="section-tag">${sec.tag}</div>
+            <h2 class="section-title">${sec.title}</h2>
+            <p class="section-enonce">${sec.enonce}</p>
+          </div>
+          ${sec.questions.map(q => `
+            <article class="q-card" id="q-${q.num}" data-q="${q.num}">
+              <div class="q-header">
+                <div class="q-title"><span class="q-index">Q${q.num}</span>${q.prompt}</div>
+                <button type="button" class="star-btn" id="star-${q.num}" data-star="${q.num}" aria-label="Marquer la question ${q.num}">${starSvg}</button>
+              </div>
+              <div class="options">
+                ${q.options.map(opt => `
+                  <button type="button" class="opt-btn" data-q="${q.num}" data-key="${opt.key}">
+                    <span class="opt-key">${opt.key}</span>
+                    <span>${opt.text}</span>
+                  </button>
+                `).join("")}
+              </div>
+              <div class="q-footer">
+                <button type="button" class="action-link" id="hint-btn-${q.num}" data-hint="${q.num}">Indice / Règle</button>
+                <button type="button" class="action-link" id="rev-btn-${q.num}" data-reveal="${q.num}">Afficher la correction</button>
+                <span class="q-badge" id="badge-${q.num}" style="display:none;"></span>
+              </div>
+              <div class="callout callout-hint hidden" id="hint-box-${q.num}">
+                <div class="callout-title">Règle / Indice</div>
+                <div>${q.hint}</div>
+              </div>
+              <div class="callout callout-exp hidden" id="exp-box-${q.num}">
+                <div class="callout-title">Réponse correcte : ${q.correct}</div>
+                <div>${q.explanation}</div>
+              </div>
+            </article>
+          `).join("")}
+        </section>
+      `).join("");
+
+      bindEvents();
+      refreshAll();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const num = parseInt(btn.dataset.q, 10);
+          const key = btn.dataset.key;
+          setActive(num);
+          if (examMode && !examSubmitted) {
+            state[num].selected = state[num].selected === key ? null : key;
+          } else {
+            state[num].selected = key;
+            state[num].revealed = true;
+          }
+          refreshQuestion(num);
+          refreshStats();
+        });
+      });
+
+      document.querySelectorAll("[data-hint]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const num = parseInt(btn.dataset.hint, 10);
+          setActive(num);
+          if (examMode && !examSubmitted) return;
+          state[num].hintOpen = !state[num].hintOpen;
+          refreshQuestion(num);
+        });
+      });
+
+      document.querySelectorAll("[data-reveal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const num = parseInt(btn.dataset.reveal, 10);
+          setActive(num);
+          if (examMode && !examSubmitted) return;
+          state[num].revealed = !state[num].revealed;
+          if (!state[num].revealed) state[num].selected = null;
+          refreshQuestion(num);
+          refreshStats();
+        });
+      });
+
+      document.querySelectorAll("[data-star]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const num = parseInt(btn.dataset.star, 10);
+          setActive(num);
+          state[num].starred = !state[num].starred;
+          refreshQuestion(num);
+          refreshStats();
+        });
+      });
+
+      document.querySelectorAll("[data-jump]").forEach(link => {
+        link.addEventListener("click", () => {
+          setActive(parseInt(link.dataset.jump, 10));
+          document.getElementById("sidebar").classList.remove("open");
+        });
+      });
+
+      document.querySelectorAll(".q-card").forEach(card => {
+        card.addEventListener("click", () => setActive(parseInt(card.dataset.q, 10)));
+      });
+    }
+
+    function setActive(num) {
+      activeQ = num;
+      document.querySelectorAll(".map-btn").forEach(el => {
+        el.classList.toggle("is-active", parseInt(el.dataset.jump, 10) === num);
+      });
+      document.querySelectorAll(".q-card").forEach(el => {
+        el.classList.toggle("is-active-card", parseInt(el.dataset.q, 10) === num);
+      });
+    }
+
+    function refreshQuestion(num) {
+      const q = allQuestions.find(item => item.num === num);
+      const s = state[num];
+      const locked = examMode && !examSubmitted;
+
+      const card = document.getElementById(`q-${num}`);
+      const starBtn = document.getElementById(`star-${num}`);
+      const hintBtn = document.getElementById(`hint-btn-${num}`);
+      const revBtn = document.getElementById(`rev-btn-${num}`);
+      const hintBox = document.getElementById(`hint-box-${num}`);
+      const expBox = document.getElementById(`exp-box-${num}`);
+      const badge = document.getElementById(`badge-${num}`);
+      const mapBtn = document.getElementById(`map-${num}`);
+
+      starBtn.innerHTML = s.starred ? starFilledSvg : starSvg;
+      starBtn.classList.toggle("starred", s.starred);
+
+      hintBtn.disabled = locked;
+      revBtn.disabled = locked;
+      hintBox.classList.toggle("hidden", !s.hintOpen || locked);
+      hintBtn.textContent = s.hintOpen && !locked ? "Masquer l'indice" : "Indice / Règle";
+      expBox.classList.toggle("hidden", !s.revealed || locked);
+      revBtn.textContent = s.revealed && !locked ? "Masquer la correction" : "Afficher la correction";
+
+      mapBtn.className = "map-btn" + (activeQ === num ? " is-active" : "") + (s.starred ? " is-starred" : "");
+
+      document.querySelectorAll(`.opt-btn[data-q="${num}"]`).forEach(btn => {
+        const key = btn.dataset.key;
+        btn.className = "opt-btn";
+        btn.disabled = examMode && examSubmitted;
+
+        if (locked) {
+          if (s.selected === key) btn.classList.add("opt-selected-exam");
+        } else if (s.revealed) {
+          if (key === q.correct) btn.classList.add("opt-correct");
+          else if (key === s.selected && key !== q.correct) btn.classList.add("opt-wrong");
+          else btn.classList.add("opt-dimmed");
+        }
+      });
+
+      if (locked) {
+        if (s.selected) {
+          badge.style.display = "inline-block";
+          badge.className = "q-badge info";
+          badge.textContent = `Choix : ${s.selected}`;
+          mapBtn.classList.add("is-selected");
+        } else {
+          badge.style.display = "none";
+        }
+      } else if (s.revealed) {
+        badge.style.display = "inline-block";
+        if (s.selected === q.correct) {
+          badge.className = "q-badge ok";
+          badge.textContent = "Juste";
+          mapBtn.classList.add("is-correct");
+        } else if (s.selected) {
+          badge.className = "q-badge ko";
+          badge.textContent = `Faux (${q.correct})`;
+          mapBtn.classList.add("is-wrong");
+        } else {
+          badge.className = "q-badge info";
+          badge.textContent = `Solution : ${q.correct}`;
+          mapBtn.classList.add("is-selected");
+        }
+      } else {
+        badge.style.display = "none";
+      }
+
+      const isWrong = s.revealed && s.selected && s.selected !== q.correct;
+      card.classList.toggle("filtered-out", filterReviewOnly && !s.starred && !isWrong);
+    }
+
+    function refreshStats() {
+      let rev = 0, att = 0, ok = 0, review = 0;
+      allQuestions.forEach(q => {
+        const s = state[q.num];
+        if (s.revealed) rev++;
+        if (s.selected) {
+          att++;
+          if (s.selected === q.correct) ok++;
+        }
+        if (s.starred || (s.revealed && s.selected && s.selected !== q.correct)) review++;
+      });
+
+      const locked = examMode && !examSubmitted;
+      const pct = Math.round(((locked ? att : rev) / allQuestions.length) * 100);
+
+      document.getElementById("stat-mode-label").textContent = locked ? "Répondues" : "Progression";
+      document.getElementById("stat-main-value").textContent = `${locked ? att : rev} / ${allQuestions.length}`;
+      document.getElementById("stat-bar-fill").style.width = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("stat-score-text").textContent = locked ? "Examen en cours" : `Score : ${ok} / ${att}`;
+      document.getElementById("stat-review-text").textContent = `À revoir : ${review}`;
+      document.getElementById("reveal-all-btn").textContent = rev === allQuestions.length ? "Tout masquer" : "Tout afficher";
+
+      document.getElementById("summary-tbody").innerHTML = examSections.map(sec => {
+        let sOk = 0, sKo = 0, sRev = 0;
+        sec.questions.forEach(q => {
+          const st = state[q.num];
+          if (st.revealed) sRev++;
+          if (st.revealed && st.selected) {
+            if (st.selected === q.correct) sOk++;
+            else sKo++;
+          }
+        });
+        return `
+          <tr>
+            <td><strong>${sec.title}</strong></td>
+            <td>${sec.points.toFixed(1).replace(".", ",")} pts</td>
+            <td style="color: var(--green); font-weight: 700;">${sOk} / ${sec.questions.length}</td>
+            <td style="color: var(--red); font-weight: 700;">${sKo}</td>
+            <td>${sRev} / ${sec.questions.length}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function refreshAll() {
+      allQuestions.forEach(q => refreshQuestion(q.num));
+      refreshStats();
+    }
+
+    function formatTime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startExam() {
+      examMode = true;
+      examSubmitted = false;
+      filterReviewOnly = false;
+      document.getElementById("filter-btn").classList.remove("btn-active");
+      document.getElementById("result-banner").classList.remove("visible");
+
+      allQuestions.forEach(q => {
+        state[q.num].selected = null;
+        state[q.num].revealed = false;
+        state[q.num].hintOpen = false;
+      });
+
+      timerSeconds = 90 * 60;
+      const btn = document.getElementById("exam-btn");
+      btn.className = "btn btn-exam-live";
+      document.getElementById("exam-btn-text").textContent = `Terminer (${formatTime(timerSeconds)})`;
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        if (timerSeconds <= 0) finishExam();
+        else document.getElementById("exam-btn-text").textContent = `Terminer (${formatTime(timerSeconds)})`;
+      }, 1000);
+
+      refreshAll();
+    }
+
+    function finishExam() {
+      clearInterval(timerInterval);
+      examSubmitted = true;
+      const btn = document.getElementById("exam-btn");
+      btn.className = "btn btn-primary";
+      document.getElementById("exam-btn-text").textContent = "Examen blanc (1h30)";
+
+      let pts = 0, ok = 0, ko = 0, empty = 0;
+      examSections.forEach(sec => {
+        const perQ = sec.points / sec.questions.length;
+        sec.questions.forEach(q => {
+          const s = state[q.num];
+          s.revealed = true;
+          if (!s.selected) empty++;
+          else if (s.selected === q.correct) { ok++; pts += perQ; }
+          else { ko++; pts -= 0.5 * perQ; }
+        });
+      });
+
+      const finalScore = Math.max(0, pts);
+      document.getElementById("result-score").textContent = `Note officielle FSSM : ${finalScore.toFixed(2).replace(".", ",")} / 20`;
+      document.getElementById("result-desc").textContent = `${ok} juste(s) (+100%) · ${ko} fausse(s) (−50%) · ${empty} sans réponse (0) · Temps écoulé : ${formatTime(90 * 60 - timerSeconds)}.`;
+      document.getElementById("result-banner").classList.add("visible");
+      refreshAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("exam-btn").addEventListener("click", () => {
+      if (examMode && !examSubmitted) finishExam();
+      else startExam();
+    });
+
+    document.getElementById("retry-wrong-btn").addEventListener("click", () => {
+      examMode = false;
+      examSubmitted = false;
+      document.getElementById("result-banner").classList.remove("visible");
+      allQuestions.forEach(q => {
+        const s = state[q.num];
+        if (!s.selected || s.selected !== q.correct) {
+          s.selected = null;
+          s.revealed = false;
+          s.hintOpen = false;
+        }
+      });
+      refreshAll();
+    });
+
+    document.getElementById("filter-btn").addEventListener("click", function () {
+      if (examMode && !examSubmitted) return;
+      filterReviewOnly = !filterReviewOnly;
+      this.classList.toggle("btn-active", filterReviewOnly);
+      refreshAll();
+    });
+
+    document.getElementById("reveal-all-btn").addEventListener("click", () => {
+      if (examMode && !examSubmitted) return;
+      const target = !allQuestions.every(q => state[q.num].revealed);
+      allQuestions.forEach(q => {
+        state[q.num].revealed = target;
+        if (!target) state[q.num].selected = null;
+      });
+      refreshAll();
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      examMode = false;
+      examSubmitted = false;
+      filterReviewOnly = false;
+      document.getElementById("filter-btn").classList.remove("btn-active");
+      document.getElementById("exam-btn").className = "btn btn-primary";
+      document.getElementById("exam-btn-text").textContent = "Examen blanc (1h30)";
+      document.getElementById("result-banner").classList.remove("visible");
+      allQuestions.forEach(q => {
+        state[q.num] = { selected: null, revealed: false, hintOpen: false, starred: false };
+      });
+      refreshAll();
+    });
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      document.getElementById("theme-btn").textContent = next === "dark" ? "Mode clair" : "Mode sombre";
+    }
+    document.getElementById("theme-btn").addEventListener("click", toggleTheme);
+    document.getElementById("mobile-theme-btn").addEventListener("click", toggleTheme);
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("open");
+    });
+
+    document.getElementById("font-dec-btn").addEventListener("click", () => {
+      fontScale = Math.max(13, fontScale - 0.5);
+      document.documentElement.style.setProperty("--font-scale", `${fontScale}px`);
+    });
+
+    document.getElementById("font-inc-btn").addEventListener("click", () => {
+      fontScale = Math.min(19, fontScale + 0.5);
+      document.documentElement.style.setProperty("--font-scale", `${fontScale}px`);
+    });
+
+    document.getElementById("ref-toggle").addEventListener("click", () => {
+      const hidden = document.getElementById("ref-body").classList.toggle("hidden");
+      document.getElementById("ref-badge").textContent = hidden ? "Afficher" : "Masquer";
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      const key = e.key.toUpperCase();
+      if (["A", "B", "C", "D"].includes(key)) {
+        const btn = document.querySelector(`.opt-btn[data-q="${activeQ}"][data-key="${key}"]`);
+        if (btn) btn.click();
+      } else if (key === "I") {
+        document.getElementById(`hint-btn-${activeQ}`)?.click();
+      } else if (e.key === "Enter") {
+        document.getElementById(`rev-btn-${activeQ}`)?.click();
+      } else if (key === "S") {
+        document.getElementById(`star-${activeQ}`)?.click();
+      } else if (e.key === "ArrowRight" && activeQ < allQuestions.length) {
+        setActive(activeQ + 1);
+        document.getElementById(`q-${activeQ}`).scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (e.key === "ArrowLeft" && activeQ > 1) {
+        setActive(activeQ - 1);
+        document.getElementById(`q-${activeQ}`).scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    renderAll();
+    setActive(1);
+  </script>
+</body>
+</html>
